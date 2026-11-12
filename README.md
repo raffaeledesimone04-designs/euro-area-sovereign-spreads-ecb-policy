@@ -7,6 +7,8 @@ Autore: **Raffaele De Simone** · Relatori: Prof. Paolo D'Imperio, Prof.ssa Bian
 
 ---
 
+> **English summary** — This repository contains the R code of my degree thesis on the drivers of euro area sovereign spreads (10-year yield vs. the German Bund), January 2000 – April 2025. A country fixed-effects panel model on 9 euro area countries relates spreads to macroeconomic fundamentals, fiscal variables and ECB conventional and unconventional policy (deposit rate, CBPP, LTRO, APP, PEPP), following Afonso, Jalles and Kazemi (2020). Markets largely ignored fundamentals before 2008 (R² 0.17) and priced them heavily afterwards (R² 0.75). A counterfactual exercise shows APP and PEPP acted as complements: APP compressed spreads uniformly, while PEPP, free from the capital key, targeted Italy and Spain at the height of the 2020 shock.
+
 ## Domanda di ricerca
 
 Come è cambiata nel tempo la sensibilità degli spread sovrani dell'area euro ai fondamentali macroeconomici e fiscali? E quanto hanno contribuito gli strumenti convenzionali e non convenzionali della BCE (tasso sui depositi, CBPP, LTRO, APP, PEPP) a contenerli?
@@ -79,4 +81,4 @@ Afonso, A., Jalles, J. T., & Kazemi, M. (2020). *The effects of macroeconomic, f
 
 ## Contatti
 
-Raffaele De Simone · [LinkedIn](INSERIRE-LINK-PROFILO)
+Raffaele De Simone
