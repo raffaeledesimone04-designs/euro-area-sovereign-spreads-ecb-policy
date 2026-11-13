@@ -25,7 +25,6 @@ mod_F1 <- plm(
 cat("\n========== F1 — PRE-CRISI 2000-2007 ==========\n")
 cat("N =", nrow(model.frame(mod_F1)), "| R2 =", round(summary(mod_F1)$r.squared["rsq"], 4), "\n")
 print(summary(mod_F1))
-
 # =======================================================
 # F2 — CRISI DEL DEBITO E QE 2008-2019
 # (QE1 con CBPP1 e la dummy del CBPP2, poi APP)
@@ -46,7 +45,6 @@ mod_F2 <- plm(
 cat("\n========== F2 — CRISI + QE 2008-2019 ==========\n")
 cat("N =", nrow(model.frame(mod_F2)), "| R2 =", round(summary(mod_F2)$r.squared["rsq"], 4), "\n")
 print(summary(mod_F2))
-
 # =======================================================
 # F3 — PANDEMIA E RIALZI DEI TASSI 2020-2025
 # (APP e PEPP)
@@ -67,7 +65,6 @@ mod_F3 <- plm(
 cat("\n========== F3 — PANDEMIA + RIALZI 2020-2025 (CON COVID) ==========\n")
 cat("N =", nrow(model.frame(mod_F3)), "| R2 =", round(summary(mod_F3)$r.squared["rsq"], 4), "\n")
 print(summary(mod_F3))
-
 # =======================================================
 # RIEPILOGO R² — PARTE 1
 # =======================================================

@@ -5,7 +5,7 @@ Gli script di stima (01–05) leggono il file `data/master_dataset_europa.xlsx`,
 Lo script dei grafici (06) legge i file con i dati dei grafici della tesi:
 
 - `data/Grafici spread sovrani.xlsx`: spread mensili vs Bund (fogli `2000-2025 periferici` e `2000-2025 core`);
-- `data/Grafici analisi controfattuale.xlsx`: spread osservato, componenti APP e PEPP e spread controfattuale per Italia, Spagna, Portogallo e Grecia (fogli `Dati e grafico - <Paese>`).
+- `data/Italia_Controfattuale3.xlsx`: spread osservato, componenti APP e PEPP e spread controfattuale per Italia, Spagna, Portogallo e Grecia (foglio `Scomposizione paesi`, con βAPP = −0,0176 e βPEPP = −5,41).
 
 | Foglio | Contenuto | Unità |
 |---|---|---|

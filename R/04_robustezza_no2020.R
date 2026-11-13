@@ -26,7 +26,6 @@ mod_full_no2020 <- plm(
 cat("\n========== CAMPIONE COMPLETO 2000-2025 (escluso 2020) ==========\n")
 cat("N =", nrow(model.frame(mod_full_no2020)), "| R2 =", round(summary(mod_full_no2020)$r.squared["rsq"], 4), "\n")
 print(summary(mod_full_no2020))
-
 # =======================================================
 # F3 — POST-COVID E RIALZI 2021-2025 (senza 2020)
 # =======================================================
@@ -44,7 +43,6 @@ mod_F3_no2020 <- plm(
 cat("\n========== F3 — POST-COVID + RIALZI 2021-2025 (escluso 2020) ==========\n")
 cat("N =", nrow(model.frame(mod_F3_no2020)), "| R2 =", round(summary(mod_F3_no2020)$r.squared["rsq"], 4), "\n")
 print(summary(mod_F3_no2020))
-
 # =======================================================
 # RIEPILOGO R² — CON E SENZA 2020
 # =======================================================

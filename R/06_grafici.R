@@ -3,7 +3,7 @@
 # Tesi: Gli spread sovrani nell'UEM (2000-2025) — Raffaele De Simone
 # Legge i dati dei grafici della tesi da data/ e salva in figure/ (SVG e PNG):
 #   data/Grafici spread sovrani.xlsx           (spread mensili vs Bund)
-#   data/Grafici analisi controfattuale.xlsx   (controfattuale APP e PEPP)
+#   data/Italia_Controfattuale3.xlsx           (controfattuale APP e PEPP, foglio "Scomposizione paesi")
 # ============================================================
 
 library(readxl)
@@ -14,7 +14,7 @@ library(ggplot2)
 dir.create("figure", showWarnings = FALSE)
 
 file_spread <- "data/Grafici spread sovrani.xlsx"
-file_cf     <- "data/Grafici analisi controfattuale.xlsx"
+file_cf     <- "data/Italia_Controfattuale3.xlsx"
 
 # -----------------------------------------------
 # Stile comune
@@ -24,11 +24,11 @@ colori <- c(
   "Grecia" = "#eda100", "Francia" = "#6250d6", "Belgio" = "#e87ba4",
   "Austria" = "#008300", "Paesi Bassi" = "#e34948", "Finlandia" = "#52514e"
 )
-eventi <- data.frame(data  = as.Date(c("2012-07-01", "2015-03-01", "2020-03-01")),
+eventi <- data.frame(data  = as.Date(c("2012-09-01", "2015-03-01", "2020-03-01")),
                      label = c("OMT", "APP", "PEPP"))
 crisi  <- data.frame(inizio = as.Date(c("2010-05-01", "2020-03-01")),
-                     fine   = as.Date(c("2012-08-01", "2021-06-01")))
-fonte  <- "Fonte: elaborazione dell'autore su dati Investing.com, BCE e stime del modello panel a effetti fissi."
+                     fine   = as.Date(c("2012-09-01", "2021-06-01")))
+fonte  <- "Fonte: elaborazione dell'autore su dati Investing.com, BCE e stime del modello panel a effetti fissi (bAPP = -0,0176; bPEPP = -5,41)."
 
 tema <- theme_minimal(base_size = 12, base_family = "sans") +
   theme(
@@ -82,8 +82,7 @@ grafico_spread <- function(dati, titolo, sottotitolo) {
     scale_colour_manual(values = colori) +
     scale_x_date(breaks = seq(as.Date("2000-01-01"), as.Date("2024-01-01"), by = "4 years"),
                  date_labels = "%Y", expand = c(0.01, 0)) +
-    labs(title = titolo, subtitle = sottotitolo, x = NULL, y = "Punti base",
-         caption = "Fonte: elaborazione dell'autore su dati Investing.com. Aree grigie: crisi del debito sovrano e crisi pandemica.") +
+    labs(title = titolo, subtitle = sottotitolo, x = NULL, y = "Punti base") +
     tema
 }
 
@@ -91,13 +90,31 @@ grafico_spread <- function(dati, titolo, sottotitolo) {
 # Figura 1 — Spread dei Paesi periferici
 # -----------------------------------------------
 perif <- leggi_spread("2000-2025 periferici") %>%
-  mutate(country  = factor(country, levels = c("Italia", "Spagna", "Portogallo", "Grecia")),
-         pannello = factor(ifelse(country == "Grecia", "Grecia", "Italia, Spagna e Portogallo"),
-                           levels = c("Italia, Spagna e Portogallo", "Grecia")))
+  mutate(country = factor(country, levels = c("Italia", "Spagna", "Portogallo", "Grecia")))
 
-fig1 <- grafico_spread(perif, "Spread sovrani dei Paesi periferici",
-                       "Differenziale del decennale rispetto al Bund tedesco, 2000-2025") +
-  facet_wrap(~ pannello, ncol = 1, scales = "free_y")
+# Come nella tesi: Italia e Spagna sull'asse sinistro, Portogallo e Grecia sull'asse destro
+fattore <- ceiling(max(perif$spread[perif$country %in% c("Portogallo", "Grecia")]) /
+                   max(perif$spread[perif$country %in% c("Italia", "Spagna")]))
+perif <- perif %>%
+  mutate(y_plot = ifelse(country %in% c("Portogallo", "Grecia"), spread / fattore, spread),
+         country = factor(country, levels = c("Italia", "Spagna", "Portogallo", "Grecia"),
+                          labels = c("Italia (asse sinistro)", "Spagna (asse sinistro)",
+                                     "Portogallo (asse destro)", "Grecia (asse destro)")))
+colori_perif <- setNames(colori[c("Italia", "Spagna", "Portogallo", "Grecia")], levels(perif$country))
+
+fig1 <- ggplot(perif, aes(time, y_plot, colour = country)) +
+  eventi_layer() +
+  geom_line(linewidth = 0.7) +
+  scale_colour_manual(values = colori_perif) +
+  scale_y_continuous(name = "Italia e Spagna (punti base)",
+                     sec.axis = sec_axis(~ . * fattore, name = "Portogallo e Grecia (punti base)")) +
+  scale_x_date(breaks = seq(as.Date("2000-01-01"), as.Date("2024-01-01"), by = "4 years"),
+               date_labels = "%Y", expand = c(0.01, 0)) +
+  labs(title = "Spread sovrani dei Paesi periferici",
+       subtitle = "Differenziale del decennale rispetto al Bund tedesco, 2000-2025", x = NULL) +
+  tema +
+  theme(axis.title.y.right = element_text(colour = "grey35", size = 10)) +
+  guides(colour = guide_legend(nrow = 2))
 
 # -----------------------------------------------
 # Figura 2 — Spread dei Paesi core
@@ -112,15 +129,23 @@ fig2 <- grafico_spread(core, "Spread sovrani dei Paesi core",
 # Figura 3 — Controfattuale per Paese (2015-2025)
 # -----------------------------------------------
 paesi_cf <- c("Italia", "Spagna", "Portogallo", "Grecia")
+sigle    <- c("Italia" = "IT", "Spagna" = "ES", "Portogallo" = "PT", "Grecia" = "GR")
+
+# Foglio "Scomposizione paesi": per ogni Paese spread osservato, componente APP,
+# componente PEPP e spread controfattuale (bAPP = -0,0176; bPEPP = -5,41), gen 2015 - dic 2025
+scomp <- suppressMessages(read_excel(file_cf, sheet = "Scomposizione paesi"))
+scomp$time <- seq(as.Date("2015-01-01"), by = "month", length.out = nrow(scomp))
 
 cf <- bind_rows(lapply(paesi_cf, function(p) {
-  suppressMessages(read_excel(file_cf, sheet = paste("Dati e grafico -", p), skip = 2)) %>%
-    select(1:10) %>%
-    setNames(c("time", "osservato", "stock_app", "pepp", "stock_pepp",
-               "cumulati", "comp_app", "comp_pepp", "compressione", "controfattuale")) %>%
-    mutate(time = as.Date(time), country = p) %>%
-    filter(!is.na(time), !is.na(osservato))
+  s <- sigle[[p]]
+  data.frame(time           = scomp$time,
+             country        = p,
+             osservato      = scomp[[paste(s, "oss")]],
+             comp_app       = scomp[[paste(s, "APP")]],
+             comp_pepp      = scomp[[paste(s, "PEPP")]],
+             controfattuale = scomp[[paste(s, "cf")]])
 })) %>%
+  filter(!is.na(osservato)) %>%
   mutate(con_app = osservato + comp_app,
          country = factor(country, levels = paesi_cf))
 
@@ -136,9 +161,9 @@ fig3 <- ggplot(cf, aes(time)) +
                       guide = guide_legend(override.aes = list(linetype = c("solid", "22")))) +
   scale_x_date(breaks = seq(as.Date("2015-01-01"), as.Date("2025-01-01"), by = "2 years"),
                date_labels = "%Y", expand = c(0.01, 0)) +
-  labs(title = "Quanto hanno compresso gli spread APP e PEPP",
-       subtitle = "Spread osservato e controfattuale in assenza degli acquisti BCE, Paesi periferici, 2015-2025",
-       x = NULL, y = "Punti base", caption = fonte) +
+  labs(title = "Spread osservato e controfattuale in assenza di APP e PEPP",
+       subtitle = "Paesi periferici, 2015-2025, punti base",
+       x = NULL, y = "Punti base") +
   tema
 
 # -----------------------------------------------
@@ -161,9 +186,9 @@ fig4 <- ggplot(giugno20, aes(pb, country, fill = programma)) +
   scale_fill_manual(values = c("APP" = "#2a78d6", "PEPP" = "#eb6834"),
                     breaks = c("APP", "PEPP"), labels = c("APP (stock, uguale per tutti)", "PEPP (acquisti mirati)")) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(title = "Giugno 2020: il PEPP va dove serve",
-       subtitle = "Compressione stimata dello spread per programma, punti base",
-       x = NULL, y = NULL, caption = fonte) +
+  labs(title = "Compressione degli spread a giugno 2020: contributo di APP e PEPP",
+       subtitle = "Stima controfattuale per Paese, punti base",
+       x = NULL, y = NULL) +
   tema +
   theme(panel.grid.major.y = element_blank(),
         panel.grid.major.x = element_line(colour = "grey90"),
@@ -176,7 +201,7 @@ salva <- function(grafico, nome, altezza) {
   ggsave(file.path("figure", paste0(nome, ".svg")), grafico, width = 9, height = altezza)
   ggsave(file.path("figure", paste0(nome, ".png")), grafico, width = 9, height = altezza, dpi = 200, bg = "white")
 }
-salva(fig1, "fig1_spread_periferici", 7)
+salva(fig1, "fig1_spread_periferici", 5.5)
 salva(fig2, "fig2_spread_core", 5)
 salva(fig3, "fig3_controfattuale_periferici", 7)
 salva(fig4, "fig4_compressione_giugno2020", 4)
