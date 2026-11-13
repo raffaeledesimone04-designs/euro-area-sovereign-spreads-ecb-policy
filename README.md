@@ -40,15 +40,15 @@ Le tabelle complete, con il confronto con Afonso et al. (2020), sono prodotte da
 ## Grafici
 
 **Spread sovrani dei Paesi periferici rispetto al Bund**
-![Spread periferici](figure/fig1_spread_periferici.png)
+![Spread periferici](figure/fig1_spread_periferici.svg)
 
 **Spread sovrani dei Paesi core rispetto al Bund**
-![Spread core](figure/fig2_spread_core.png)
+![Spread core](figure/fig2_spread_core.svg)
 
 **Italia: spread osservato e controfattuale senza APP e PEPP**
-![Controfattuale Italia](figure/fig3_controfattuale_italia.png)
+![Controfattuale Italia](figure/fig3_controfattuale_italia.svg)
 
-*I grafici sono quelli della tesi discussa. Il codice in questo repository corrisponde alla versione finale dei dati (ottobre 2026), per cui alcuni valori possono differire leggermente da quelli riportati nel testo della tesi.*
+*I grafici sono generati dallo script `R/06_grafici.R`. Il codice corrisponde alla versione finale dei dati (ottobre 2026), per cui alcuni valori possono differire leggermente da quelli riportati nel testo della tesi.*
 
 ## Struttura del repository
 
@@ -59,15 +59,16 @@ Le tabelle complete, con il confronto con Afonso et al. (2020), sono prodotte da
 │   ├── 02_modello_completo.R     modello a effetti fissi 2000–2025
 │   ├── 03_finestre_temporali.R   stime 2000–07, 2008–19, 2020–25
 │   ├── 04_robustezza_no2020.R    ristima senza lo shock pandemico
-│   └── 05_controfattuale.R       spread senza APP e PEPP (Paesi periferici)
+│   ├── 05_controfattuale.R       spread senza APP e PEPP (Paesi periferici)
+│   └── 06_grafici.R              grafici (ggplot2) salvati in figure/
 ├── data/
 │   └── README.md                 descrizione del dataset e delle fonti
-└── figure/                       grafici della tesi
+└── figure/                       grafici generati da R/06_grafici.R
 ```
 
 ## Come riprodurre l'analisi
 
-1. Installare i pacchetti: `install.packages(c("readxl", "dplyr", "tidyr", "plm"))`
+1. Installare i pacchetti: `install.packages(c("readxl", "dplyr", "tidyr", "plm", "ggplot2", "svglite"))`
 2. Inserire `master_dataset_europa.xlsx` nella cartella `data/` (vedi `data/README.md`).
 3. Impostare la cartella del repository come working directory e lanciare `source("run_all.R")`.
 
