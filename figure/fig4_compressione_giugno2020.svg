@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='648.0pt' height='288.0pt' viewBox='0 0 648.0 288.0'>
+<defs>
+<style type='text/css'><![CDATA[
+.svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+fill: none;
+stroke: #000000;
+stroke-linecap: round;
+stroke-linejoin: round;
+stroke-miterlimit: 10.0;
+}
+.svglite text {
+white-space: pre;
+}
+]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+<clipPath id='c0'>
+<rect x='0.0' y='0.0' width='648.0' height='288.0' />
+</clipPath>
+</defs>
+<defs>
+<clipPath id='c1'>
+<rect x='74.9' y='92.5' width='557.1' height='157.0' />
+</clipPath>
+</defs>
+<g clip-path='url(#c1)'>
+<polyline points='74.9,249.6 74.9,92.5 ' style='stroke-width: 1.1; stroke: #E5E5E5; stroke-linecap: butt;' />
+<polyline points='213.2,249.6 213.2,92.5 ' style='stroke-width: 1.1; stroke: #E5E5E5; stroke-linecap: butt;' />
+<polyline points='351.6,249.6 351.6,92.5 ' style='stroke-width: 1.1; stroke: #E5E5E5; stroke-linecap: butt;' />
+<polyline points='489.9,249.6 489.9,92.5 ' style='stroke-width: 1.1; stroke: #E5E5E5; stroke-linecap: butt;' />
+<polyline points='628.3,249.6 628.3,92.5 ' style='stroke-width: 1.1; stroke: #E5E5E5; stroke-linecap: butt;' />
+<rect x='74.9' y='103.7' width='104.9' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='179.9' y='103.7' width='379.4' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='74.9' y='141.1' width='104.9' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='179.9' y='141.1' width='236.8' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='74.9' y='178.5' width='104.9' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='179.9' y='178.5' width='46.4' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<rect x='74.9' y='215.9' width='104.9' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='179.9' y='215.9' width='55.0' height='22.4' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<text x='239.7' y='231.3' style='font-size: 11.3px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;'>46 pb</text>
+<text x='231.2' y='193.9' style='font-size: 11.3px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;'>44 pb</text>
+<text x='421.4' y='156.5' style='font-size: 11.3px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;'>99 pb</text>
+<text x='564.9' y='119.1' style='font-size: 11.3px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;'>140 pb</text>
+</g>
+<g clip-path='url(#c0)'>
+<text x='69.5' y='231.5' text-anchor='end' style='font-size: 12.0px;fill: #262626; font-family: Arial, Helvetica, sans-serif;'>Grecia</text>
+<text x='69.5' y='194.1' text-anchor='end' style='font-size: 12.0px;fill: #262626; font-family: Arial, Helvetica, sans-serif;'>Portogallo</text>
+<text x='69.5' y='156.7' text-anchor='end' style='font-size: 12.0px;fill: #262626; font-family: Arial, Helvetica, sans-serif;'>Spagna</text>
+<text x='69.5' y='119.3' text-anchor='end' style='font-size: 12.0px;fill: #262626; font-family: Arial, Helvetica, sans-serif;'>Italia</text>
+<text x='74.9' y='261.9' text-anchor='middle' style='font-size: 9.6px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>0</text>
+<text x='213.2' y='261.9' text-anchor='middle' style='font-size: 9.6px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>40</text>
+<text x='351.6' y='261.9' text-anchor='middle' style='font-size: 9.6px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>80</text>
+<text x='489.9' y='261.9' text-anchor='middle' style='font-size: 9.6px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>120</text>
+<text x='628.3' y='261.9' text-anchor='middle' style='font-size: 9.6px;fill: #4D4D4D; font-family: Arial, Helvetica, sans-serif;'>160</text>
+<rect x='87.7' y='58.2' width='15.5' height='15.5' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #2A78D6;' />
+<rect x='244.1' y='58.2' width='15.5' height='15.5' style='stroke-width: 1.2; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #EB6834;' />
+<text x='110.1' y='69.4' style='font-size: 9.6px; font-family: Arial, Helvetica, sans-serif;'>APP (stock, uguale per tutti)</text>
+<text x='266.5' y='69.4' style='font-size: 9.6px; font-family: Arial, Helvetica, sans-serif;'>PEPP (acquisti mirati)</text>
+<text x='11.9' y='40.8' style='font-size: 12.0px;fill: #595959; font-family: Arial, Helvetica, sans-serif;'>Compressione stimata dello spread per programma, punti base</text>
+<text x='11.9' y='22.8' style='font-size: 15.0px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;'>Giugno 2020: il PEPP va dove serve</text>
+<text x='11.9' y='276.2' style='font-size: 8.5px;fill: #737373; font-family: Arial, Helvetica, sans-serif;'>Fonte: elaborazione dell'autore su dati Investing.com, BCE e stime del modello panel a effetti fissi.</text>
+</g>
+</svg>
