@@ -24,8 +24,13 @@ colori <- c(
   "Grecia" = "#eda100", "Francia" = "#6250d6", "Belgio" = "#e87ba4",
   "Austria" = "#008300", "Paesi Bassi" = "#e34948", "Finlandia" = "#52514e"
 )
-eventi <- data.frame(data  = as.Date(c("2012-09-01", "2015-03-01", "2020-03-01")),
-                     label = c("OMT", "APP", "PEPP"))
+# Strumenti di politica monetaria della BCE (date di avvio/annuncio come nella tesi)
+eventi <- data.frame(
+  data  = as.Date(c("2009-07-01", "2010-05-01", "2011-12-01", "2012-09-01",
+                    "2015-03-01", "2020-03-01", "2022-07-01")),
+  label = c("CBPP1", "SMP", "CBPP2 / LTRO", "OMT", "APP", "PEPP", "TPI"),
+  riga  = c(1, 2, 3, 4, 1, 1, 1)   # etichette sfalsate dove le date sono vicine
+)
 crisi  <- data.frame(inizio = as.Date(c("2010-05-01", "2020-03-01")),
                      fine   = as.Date(c("2012-09-01", "2021-06-01")))
 fonte  <- "Fonte: elaborazione dell'autore su dati Investing.com, BCE e stime del modello panel a effetti fissi (bAPP = -0,0176; bPEPP = -5,41)."
@@ -59,8 +64,10 @@ eventi_layer <- function(con_etichette = TRUE, dal = as.Date("2000-01-01")) {
                linetype = "dashed", colour = "grey60", linewidth = 0.35)
   )
   if (con_etichette) l <- c(l, list(
-    geom_text(data = eventi, inherit.aes = FALSE, aes(x = data, y = Inf, label = label),
-              vjust = 1.4, hjust = -0.1, size = 3, colour = "grey40")
+    geom_label(data = eventi, inherit.aes = FALSE,
+               aes(x = data, y = Inf, label = label, vjust = 1.3 + 1.45 * (riga - 1)),
+               hjust = 0, size = 2.9, colour = "grey30", fill = "white",
+               label.size = 0, label.padding = unit(0.12, "lines"), label.r = unit(0, "lines"))
   ))
   l
 }
@@ -80,6 +87,7 @@ grafico_spread <- function(dati, titolo, sottotitolo) {
     eventi_layer() +
     geom_line(linewidth = 0.7) +
     scale_colour_manual(values = colori) +
+    scale_y_continuous(expand = expansion(mult = c(0.02, 0.22))) +
     scale_x_date(breaks = seq(as.Date("2000-01-01"), as.Date("2024-01-01"), by = "4 years"),
                  date_labels = "%Y", expand = c(0.01, 0)) +
     labs(title = titolo, subtitle = sottotitolo, x = NULL, y = "Punti base") +
@@ -107,6 +115,7 @@ fig1 <- ggplot(perif, aes(time, y_plot, colour = country)) +
   geom_line(linewidth = 0.7) +
   scale_colour_manual(values = colori_perif) +
   scale_y_continuous(name = "Italia e Spagna (punti base)",
+                     expand = expansion(mult = c(0.02, 0.22)),  # spazio in alto per le etichette BCE
                      sec.axis = sec_axis(~ . * fattore, name = "Portogallo e Grecia (punti base)")) +
   scale_x_date(breaks = seq(as.Date("2000-01-01"), as.Date("2024-01-01"), by = "4 years"),
                date_labels = "%Y", expand = c(0.01, 0)) +
