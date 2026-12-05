@@ -90,7 +90,7 @@ grafico_spread <- function(dati, titolo, sottotitolo) {
     scale_y_continuous(expand = expansion(mult = c(0.02, 0.22))) +
     scale_x_date(breaks = seq(as.Date("2000-01-01"), as.Date("2024-01-01"), by = "4 years"),
                  date_labels = "%Y", expand = c(0.01, 0)) +
-    labs(title = titolo, subtitle = sottotitolo, x = NULL, y = "Punti base") +
+    labs(title = titolo, subtitle = sottotitolo, x = NULL, y = "Basis points") +
     tema
 }
 
@@ -106,21 +106,21 @@ fattore <- ceiling(max(perif$spread[perif$country %in% c("Portogallo", "Grecia")
 perif <- perif %>%
   mutate(y_plot = ifelse(country %in% c("Portogallo", "Grecia"), spread / fattore, spread),
          country = factor(country, levels = c("Italia", "Spagna", "Portogallo", "Grecia"),
-                          labels = c("Italia (asse sinistro)", "Spagna (asse sinistro)",
-                                     "Portogallo (asse destro)", "Grecia (asse destro)")))
+                          labels = c("Italy (left axis)", "Spain (left axis)",
+                                     "Portugal (right axis)", "Greece (right axis)")))
 colori_perif <- setNames(colori[c("Italia", "Spagna", "Portogallo", "Grecia")], levels(perif$country))
 
 fig1 <- ggplot(perif, aes(time, y_plot, colour = country)) +
   eventi_layer() +
   geom_line(linewidth = 0.7) +
   scale_colour_manual(values = colori_perif) +
-  scale_y_continuous(name = "Italia e Spagna (punti base)",
+  scale_y_continuous(name = "Italy and Spain (basis points)",
                      expand = expansion(mult = c(0.02, 0.22)),  # spazio in alto per le etichette BCE
-                     sec.axis = sec_axis(~ . * fattore, name = "Portogallo e Grecia (punti base)")) +
+                     sec.axis = sec_axis(~ . * fattore, name = "Portugal and Greece (basis points)")) +
   scale_x_date(breaks = seq(as.Date("2000-01-01"), as.Date("2024-01-01"), by = "4 years"),
                date_labels = "%Y", expand = c(0.01, 0)) +
-  labs(title = "Spread sovrani dei Paesi periferici",
-       subtitle = "Differenziale del decennale rispetto al Bund tedesco, 2000-2025", x = NULL) +
+  labs(title = "Sovereign spreads of peripheral countries",
+       subtitle = "10-year government bond spread over the German Bund, 2000-2025", x = NULL) +
   tema +
   theme(axis.title.y.right = element_text(colour = "grey35", size = 10)) +
   guides(colour = guide_legend(nrow = 2))
@@ -131,8 +131,8 @@ fig1 <- ggplot(perif, aes(time, y_plot, colour = country)) +
 core <- leggi_spread("2000-2025 core") %>%
   mutate(country = factor(country, levels = c("Francia", "Belgio", "Austria", "Paesi Bassi", "Finlandia")))
 
-fig2 <- grafico_spread(core, "Spread sovrani dei Paesi core",
-                       "Differenziale del decennale rispetto al Bund tedesco, 2000-2025")
+fig2 <- grafico_spread(core, "Sovereign spreads of core countries",
+                       "10-year government bond spread over the German Bund, 2000-2025")
 
 # -----------------------------------------------
 # Figura 3 — Controfattuale per Paese (2015-2025)
@@ -160,19 +160,19 @@ cf <- bind_rows(lapply(paesi_cf, function(p) {
 
 fig3 <- ggplot(cf, aes(time)) +
   eventi_layer(dal = as.Date("2015-01-01")) +
-  geom_ribbon(aes(ymin = osservato, ymax = con_app, fill = "Effetto APP")) +
-  geom_ribbon(aes(ymin = con_app, ymax = controfattuale, fill = "Effetto PEPP")) +
-  geom_line(aes(y = controfattuale, colour = "Spread senza APP e PEPP"), linewidth = 0.6, linetype = "22") +
-  geom_line(aes(y = osservato, colour = "Spread osservato"), linewidth = 0.7) +
+  geom_ribbon(aes(ymin = osservato, ymax = con_app, fill = "APP effect")) +
+  geom_ribbon(aes(ymin = con_app, ymax = controfattuale, fill = "PEPP effect")) +
+  geom_line(aes(y = controfattuale, colour = "Spread without APP and PEPP"), linewidth = 0.6, linetype = "22") +
+  geom_line(aes(y = osservato, colour = "Observed spread"), linewidth = 0.7) +
   facet_wrap(~ country, ncol = 2, scales = "free_y") +
-  scale_fill_manual(values = c("Effetto APP" = "#9ec5f4", "Effetto PEPP" = "#f5b48f")) +
-  scale_colour_manual(values = c("Spread osservato" = "#0b0b0b", "Spread senza APP e PEPP" = "#d03b3b"),
+  scale_fill_manual(values = c("APP effect" = "#9ec5f4", "PEPP effect" = "#f5b48f")) +
+  scale_colour_manual(values = c("Observed spread" = "#0b0b0b", "Spread without APP and PEPP" = "#d03b3b"),
                       guide = guide_legend(override.aes = list(linetype = c("solid", "22")))) +
   scale_x_date(breaks = seq(as.Date("2015-01-01"), as.Date("2025-01-01"), by = "2 years"),
                date_labels = "%Y", expand = c(0.01, 0)) +
-  labs(title = "Spread osservato e controfattuale in assenza di APP e PEPP",
-       subtitle = "Paesi periferici, 2015-2025, punti base",
-       x = NULL, y = "Punti base") +
+  labs(title = "Observed vs counterfactual spread without APP and PEPP",
+       subtitle = "Peripheral countries, 2015-2025, basis points",
+       x = NULL, y = "Basis points") +
   tema
 
 # -----------------------------------------------
@@ -190,13 +190,13 @@ totali <- giugno20 %>% group_by(country) %>% summarise(pb = sum(pb))
 fig4 <- ggplot(giugno20, aes(pb, country, fill = programma)) +
   geom_col(width = 0.6, colour = "white", linewidth = 0.6) +
   geom_text(data = totali, inherit.aes = FALSE,
-            aes(x = pb, y = country, label = paste0(round(pb), " pb")),
+            aes(x = pb, y = country, label = paste0(round(pb), " bp")),
             hjust = -0.15, size = 4, fontface = "bold") +
   scale_fill_manual(values = c("APP" = "#2a78d6", "PEPP" = "#eb6834"),
-                    breaks = c("APP", "PEPP"), labels = c("APP (stock, uguale per tutti)", "PEPP (acquisti mirati)")) +
+                    breaks = c("APP", "PEPP"), labels = c("APP (stock, same for all countries)", "PEPP (targeted purchases)")) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(title = "Compressione degli spread a giugno 2020: contributo di APP e PEPP",
-       subtitle = "Stima controfattuale per Paese, punti base",
+  labs(title = "Spread compression in June 2020: contribution of APP and PEPP",
+       subtitle = "Counterfactual estimate by country, basis points",
        x = NULL, y = NULL) +
   tema +
   theme(panel.grid.major.y = element_blank(),
